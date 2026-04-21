@@ -2,18 +2,19 @@
 <html>
 <head>
     <title>My IP Checker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
 </head>
 <body>
     <h1>Your Public IP Address is:</h1>
     <p id="ip-display">Loading...</p>
 
     <script>
-    fetch('https://ipify.org')
+    fetch('https://api.ipify.org?format=json')
         .then(res => res.json())
         .then(data => document.getElementById('ip-display').textContent = data.ip)
         .catch(() => {
             // Fallback to a completely different service if the first fails
-            fetch('https://ipapi.co')
+            fetch('https://ipapi.co/json/')
                 .then(res => res.json())
                 .then(data => document.getElementById('ip-display').textContent = data.ip)
                 .catch(err => document.getElementById('ip-display').textContent = "Both APIs blocked by your browser/network.");
