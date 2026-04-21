@@ -8,16 +8,18 @@
     <p id="ip-display">Loading...</p>
 
     <script>
-        // Use a free API like ipify to get the user's IP
-        fetch('https://api.ipify.org?format=json')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('ip-display').textContent = data.ip;
-            })
-            .catch(error => {
-                document.getElementById('ip-display').textContent = "Error loading IP.";
-                console.error('Error:', error);
-            });
+    // This API is designed to work directly in browsers without CORS errors
+    fetch('https://bigdatacloud.net')
+        .then(response => response.json())
+        .then(data => {
+            // BigDataCloud returns the IP in a field called 'ipString'
+            document.getElementById('ip-display').textContent = data.ipString;
+        })
+        .catch(error => {
+            document.getElementById('ip-display').textContent = "Error: " + error.message;
+            console.error('Error details:', error);
+        });
     </script>
+
 </body>
 </html>
