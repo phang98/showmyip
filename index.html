@@ -8,16 +8,15 @@
     <p id="ip-display">Loading...</p>
 
     <script>
-    // This API is designed to work directly in browsers without CORS errors
-    fetch('https://bigdatacloud.net')
-        .then(response => response.json())
-        .then(data => {
-            // BigDataCloud returns the IP in a field called 'ipString'
-            document.getElementById('ip-display').textContent = data.ipString;
-        })
-        .catch(error => {
-            document.getElementById('ip-display').textContent = "Error: " + error.message;
-            console.error('Error details:', error);
+    fetch('https://ipify.org')
+        .then(res => res.json())
+        .then(data => document.getElementById('ip-display').textContent = data.ip)
+        .catch(() => {
+            // Fallback to a completely different service if the first fails
+            fetch('https://ipapi.co')
+                .then(res => res.json())
+                .then(data => document.getElementById('ip-display').textContent = data.ip)
+                .catch(err => document.getElementById('ip-display').textContent = "Both APIs blocked by your browser/network.");
         });
     </script>
 
